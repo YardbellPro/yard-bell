@@ -1,18 +1,15 @@
 # Yard Bell
 
-**Every Arrival. Every Time.**
+Truck check-in + HOT part alerts for the yard.
 
-## Live site
+## Enable GitHub Pages (required for live link)
 
-- Landing: https://joemugger87.github.io/yard-bell/
-- App: https://joemugger87.github.io/yard-bell/app.html
+1. Open https://github.com/Joemugger87/yard-bell/settings/pages
+2. Under **Build and deployment** → **Source**, choose **GitHub Actions**
+3. Open the Actions tab → run **Deploy GitHub Pages** if needed
+4. Site will be at: https://joemugger87.github.io/yard-bell/
 
-## Phone alerts (ntfy topic)
+## App
 
-`yardbell-agadocktool`
-
-Subscribe in the free ntfy app (iOS/Android).
-
-## What it does
-
-Driver check-in, employee HOT part requests (part number, description, job), receiver queue and phone buzzes.
+- Presentation for AGA: open `AGA-YardBell-Landing.html` locally, or after Pages is on use the site root.
+- Full app: `YardBell.html` (single file) or `app.html` + `app.js`
