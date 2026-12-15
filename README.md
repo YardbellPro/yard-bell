@@ -1,15 +1,24 @@
 # Yard Bell
 
-Truck check-in + HOT part alerts for the yard.
+Dock receiving operations: driver check-in, employee HOT part requests, and sign-off when parts are taken early.
 
-## Enable GitHub Pages (required for live link)
+## Live site
+
+**https://joemugger87.github.io/yard-bell/**
+
+### Enable GitHub Pages (one time)
 
 1. Open https://github.com/Joemugger87/yard-bell/settings/pages
 2. Under **Build and deployment** → **Source**, choose **GitHub Actions**
-3. Open the Actions tab → run **Deploy GitHub Pages** if needed
-4. Site will be at: https://joemugger87.github.io/yard-bell/
+3. Open the **Actions** tab → workflow **Deploy GitHub Pages** → **Run workflow** if needed
 
-## App
+## Who uses it
 
-- Presentation for AGA: open `AGA-YardBell-Landing.html` locally, or after Pages is on use the site root.
-- Full app: `YardBell.html` (single file) or `app.html` + `app.js`
+- **Drivers** — name, company, signature only
+- **Employees** — HOT parts (part number, description, job/work order) so receiving can prioritize
+- **Early takes** — sign-off with name, part, quantity, purchase order number
+- **Receiving** — arrival queue + HOT list
+
+## Local
+
+Open `index.html` in a browser (or add to phone home screen).
