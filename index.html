@@ -1,117 +1,243 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#1E2229">
-  <meta name="description" content="Yard Bell — truck driver check-in and HOT part alerts for the yard.">
-  <title>Yard Bell — Every Arrival. Every Time.</title>
-  <style>
-    :root { --bg:#121417; --card:#2A2E36; --charcoal:#1E2229; --amber:#FFBF00; --text:#E8E8E8; --muted:#A0A0A0; --border:#3A3F47; --hot:#FF3B30; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
-    .wrap { max-width:720px; margin:0 auto; padding:1.25rem; }
-    header { text-align:center; padding:2rem 1rem 1.5rem; border-bottom:2px solid var(--amber); background:var(--charcoal); }
-    .logo { display:flex; align-items:center; justify-content:center; gap:0.85rem; margin-bottom:0.5rem; }
-    .logo svg { width:56px; height:56px; }
-    h1 { font-size:2rem; color:var(--amber); }
-    .tagline { color:var(--muted); font-size:1rem; }
-    .hero { margin:1.5rem 0; padding:1.25rem; background:var(--card); border-radius:12px; border:1px solid var(--border); }
-    .hero p { margin-bottom:0.75rem; }
-    .cta { display:flex; flex-direction:column; gap:0.75rem; margin:1.5rem 0; }
-    .btn { display:block; text-align:center; text-decoration:none; font-weight:700; padding:0.95rem 1.25rem; border-radius:8px; font-size:1.05rem; }
-    .btn-primary { background:var(--amber); color:var(--charcoal); }
-    .btn-secondary { background:var(--card); color:var(--text); border:1px solid var(--border); }
-    h2 { color:var(--amber); font-size:1.2rem; margin:1.75rem 0 0.75rem; }
-    .steps { display:flex; flex-direction:column; gap:0.85rem; }
-    .step { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1rem; border-left:4px solid var(--amber); }
-    .step.hot { border-left-color:var(--hot); }
-    .step h3 { font-size:1rem; margin-bottom:0.35rem; }
-    .step p { color:var(--muted); font-size:0.95rem; }
-    .badge { display:inline-block; background:var(--hot); color:#fff; font-size:0.7rem; font-weight:700; padding:0.15rem 0.45rem; border-radius:6px; }
-    .topic { background:#1a1a1a; border:1px dashed var(--amber); border-radius:8px; padding:0.85rem 1rem; font-family:ui-monospace,monospace; font-size:0.95rem; text-align:center; margin:0.75rem 0; color:var(--amber); }
-    ul { margin:0.5rem 0 0 1.2rem; color:var(--muted); }
-    li { margin-bottom:0.35rem; }
-    footer { text-align:center; color:var(--muted); font-size:0.85rem; padding:2rem 1rem; border-top:1px solid var(--border); margin-top:2rem; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>Yard Bell | Dock Receiving Operations</title>
+<style>
+:root{--navy:#0f172a;--panel:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#b45309;--accent-bg:#fffbeb;--hot:#b91c1c;--hot-bg:#fef2f2;--ok:#15803d;--ok-bg:#f0fdf4;--shadow:0 1px 3px rgba(15,23,42,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:#f1f5f9;color:var(--text);line-height:1.5;min-height:100vh}
+header{background:var(--navy);color:#fff;padding:.9rem 1.1rem .75rem;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(15,23,42,.25)}
+.brand{display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem}
+.brand-mark{width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,#f59e0b,#b45309);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.brand h1{font-size:1.2rem;font-weight:700}
+.brand p{font-size:.75rem;color:#94a3b8}
+nav{display:flex;gap:.35rem;flex-wrap:wrap}
+nav button{flex:1;min-width:4.2rem;background:rgba(255,255,255,.08);color:#e2e8f0;border:1px solid transparent;padding:.5rem .35rem;border-radius:6px;font-weight:600;font-size:.78rem;cursor:pointer}
+nav button.active{background:#fff;color:var(--navy)}
+main{padding:1.1rem;max-width:720px;margin:0 auto}
+.view{display:none}.view.active{display:block}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin-bottom:1rem;box-shadow:var(--shadow)}
+.card h2{font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:.35rem}
+.card .intro{color:var(--muted);font-size:.88rem;margin-bottom:1rem}
+label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:.75rem 0 .35rem}
+input,select,textarea{width:100%;padding:.7rem .8rem;border-radius:8px;border:1px solid var(--border);background:#fff;color:var(--text);font-size:1rem}
+input:focus,select:focus{outline:none;border-color:#94a3b8;box-shadow:0 0 0 3px rgba(148,163,184,.25)}
+.signature-container{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;overflow:hidden}
+#signatureCanvas{width:100%;height:140px;display:block;touch-action:none;cursor:crosshair;background:#fff}
+.signature-controls{padding:.4rem .5rem;background:#f1f5f9}
+.btn{background:var(--navy);color:#fff;border:none;font-weight:700;padding:.8rem 1rem;border-radius:8px;font-size:.95rem;cursor:pointer;margin-top:.85rem}
+.btn:hover{background:#1e293b}
+.btn-secondary{background:#fff;color:var(--navy);border:1px solid var(--border)}
+.btn-small{padding:.4rem .7rem;font-size:.8rem;margin-top:.4rem;font-weight:600}
+.btn-accent{background:var(--accent)}.btn-accent:hover{background:#92400e}
+.meta{color:var(--muted);font-size:.85rem}
+.section-label{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:1.1rem 0 .55rem}
+.arrival-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:.9rem 1rem;margin-bottom:.6rem}
+.arrival-card.hot{border-left:4px solid var(--hot);background:var(--hot-bg)}
+.arrival-card.signoff{border-left:4px solid var(--accent);background:var(--accent-bg)}
+.driver-name{font-weight:700;font-size:.98rem;color:var(--navy)}
+.company{color:var(--muted);font-size:.88rem}
+.status-badge{display:inline-block;font-size:.65rem;font-weight:800;padding:.18rem .45rem;border-radius:4px;text-transform:uppercase}
+.status-Hot{background:var(--hot);color:#fff}
+.status-Waiting{background:#fef3c7;color:#92400e}
+.status-Acknowledged{background:#dbeafe;color:#1e40af}
+.status-Receiving{background:#ffedd5;color:#9a3412}
+.status-Complete{background:var(--ok-bg);color:var(--ok)}
+.status-Taken{background:#fef3c7;color:#92400e}
+.actions{margin-top:.55rem}
+.empty-state{color:var(--muted);padding:1.25rem 0;text-align:center;font-size:.9rem}
+.confirmation h3{color:var(--ok);margin-bottom:.75rem}
+#flashMsg{display:none;position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:9999;background:var(--navy);color:#fff;font-weight:600;padding:.9rem 1rem;border-radius:10px;text-align:center;box-shadow:0 8px 24px rgba(15,23,42,.25)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+@media(max-width:440px){.row2{grid-template-columns:1fr}}
+.toolbar{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.85rem}
+.landing-root{display:block}.landing-root.is-hidden{display:none!important}
+.app-root{display:none}.app-root.is-visible{display:block!important}
+.landing-top{background:#0f172a;color:#fff;padding:2.25rem 1.5rem 2.5rem}
+.landing-top-inner{max-width:880px;margin:0 auto}
+.landing-eyebrow{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fbbf24;margin-bottom:.85rem}
+.landing-top h1{font-size:clamp(1.75rem,4vw,2.35rem);font-weight:800;letter-spacing:-.03em;line-height:1.15;max-width:18ch;margin-bottom:.75rem}
+.landing-top .lede{color:#94a3b8;font-size:1.05rem;max-width:42ch}
+.landing-wrap{max-width:880px;margin:0 auto;padding:2rem 1.25rem 3.5rem}
+.landing-wrap section{margin-top:2.25rem}
+.landing-wrap h2{font-size:1.15rem;font-weight:800;margin-bottom:.9rem;color:#0f172a}
+.landing-grid{display:grid;gap:.75rem}
+@media(min-width:640px){.landing-grid.two{grid-template-columns:1fr 1fr}.landing-grid.three{grid-template-columns:1fr 1fr 1fr}}
+.landing-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.15rem 1.2rem;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.landing-card h3{font-size:.98rem;font-weight:700;margin-bottom:.35rem;color:#0f172a}
+.landing-card p{color:#64748b;font-size:.92rem}
+.landing-card.pain{border-left:4px solid #b91c1c}.landing-card.win{border-left:4px solid #15803d}
+.landing-step{display:flex;gap:.85rem;align-items:flex-start;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1rem 1.1rem}
+.landing-num{flex-shrink:0;width:1.85rem;height:1.85rem;border-radius:50%;background:#0f172a;color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.landing-step h3{font-size:.95rem;margin-bottom:.2rem;color:#0f172a}.landing-step p{color:#64748b;font-size:.88rem}
+.landing-table{width:100%;border-collapse:collapse;font-size:.9rem;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #e2e8f0}
+.landing-table th,.landing-table td{text-align:left;padding:.75rem .9rem;border-bottom:1px solid #e2e8f0;vertical-align:top}
+.landing-table th{background:#0f172a;color:#fff;font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+.landing-table tr:last-child td{border-bottom:none}.landing-table td:first-child{color:#64748b;font-weight:600;width:28%}
+.landing-cta{margin-top:2.5rem;background:#0f172a;color:#fff;border-radius:14px;padding:1.75rem 1.35rem;text-align:center}
+.landing-cta h2{color:#fff;margin-bottom:.45rem;font-size:1.15rem}.landing-cta p{color:#94a3b8;margin-bottom:1.15rem;max-width:36ch;margin-left:auto;margin-right:auto}
+.landing-btn{display:inline-block;background:#f59e0b;color:#0f172a;font-weight:800;border:none;cursor:pointer;padding:.85rem 1.4rem;border-radius:8px;font-size:1rem}
+.landing-btn:hover{background:#fbbf24}
+.landing-footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid #e2e8f0;text-align:center;color:#64748b;font-size:.85rem}
+.landing-footer strong{color:#0f172a}
+.back-landing{display:none;position:fixed;top:.65rem;right:.65rem;z-index:200;background:transparent;border:1px solid rgba(255,255,255,.25);color:#94a3b8;font-size:.75rem;padding:.35rem .6rem;border-radius:6px;cursor:pointer}
+.app-root.is-visible .back-landing{display:inline-block}
+</style>
 </head>
 <body>
-  <header>
-    <div class="logo">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="64" height="64">
-        <path d="M50 15 C35 15 25 30 25 45 V60 L15 80 H85 L75 60 V45 C75 30 65 15 50 15 Z" fill="#FFBF00" stroke="#2C2C2C" stroke-width="2"/>
-        <circle cx="50" cy="72" r="6" fill="#2C2C2C"/>
-        <path d="M78 35 Q90 40 88 55" fill="none" stroke="#FFBF00" stroke-width="3" stroke-linecap="round"/>
-        <path d="M82 25 Q98 32 95 55" fill="none" stroke="#FFBF00" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
-        <path d="M86 15 Q105 25 100 55" fill="none" stroke="#FFBF00" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
-      </svg>
-      <div>
-        <h1>Yard Bell</h1>
-        <p class="tagline">Every Arrival. Every Time.</p>
-      </div>
-    </div>
-  </header>
-  <div class="wrap">
-    <div class="hero">
-      <p><strong>Yard Bell</strong> is a simple check-in and alert system for the yard.</p>
-      <p>Drivers sign in when they arrive. Employees request <span class="badge">HOT</span> parts they need for a job. Receivers get a phone buzz the moment something urgent shows up — so hot freight does not sit at the gate.</p>
-    </div>
-    <div class="cta">
-      <a class="btn btn-primary" href="app.html">Open Yard Bell App</a>
-      <a class="btn btn-secondary" href="https://ntfy.sh/app" target="_blank" rel="noopener">Get ntfy (for phone alerts)</a>
-    </div>
-    <h2>Who uses it</h2>
-    <div class="steps">
-      <div class="step">
-        <h3>Drivers</h3>
-        <p>Open Check-In → enter name and company → sign → submit. Mark HOT if the delivery is urgent, or link to an open hot part request.</p>
-      </div>
-      <div class="step hot">
-        <h3>Employees <span class="badge">HOT</span></h3>
-        <p>Open Hot Parts → enter part number, description, and the job it goes to. The receiver is alerted immediately.</p>
-      </div>
-      <div class="step">
-        <h3>Receivers</h3>
-        <p>Watch the Queue. Acknowledge arrivals, start receiving, mark complete. Phone buzzes on new HOT requests and HOT arrivals.</p>
-      </div>
-    </div>
-    <h2>How to get the phone buzz</h2>
-    <div class="steps">
-      <div class="step">
-        <h3>1. Install ntfy</h3>
-        <p>Free app on iPhone or Android. This is what makes the phone vibrate even when Yard Bell is closed.</p>
-      </div>
-      <div class="step">
-        <h3>2. Subscribe to this topic</h3>
-        <div class="topic">yardbell-agadocktool</div>
-        <p>Same topic for everyone at this yard. In the app, go to Queue if you need to confirm the channel name.</p>
-      </div>
-      <div class="step">
-        <h3>3. Allow sound and vibration</h3>
-        <p>Turn on notifications for ntfy. Optional: open Queue → Send Test Buzz.</p>
-      </div>
-    </div>
-    <h2>HOT part fields</h2>
-    <div class="hero">
-      <ul>
-        <li><strong>Part number</strong> — required</li>
-        <li><strong>Description</strong> — required</li>
-        <li><strong>Job this goes to</strong> — required</li>
-        <li><strong>Your name</strong> — optional</li>
-      </ul>
-    </div>
-    <h2>Status flow</h2>
-    <div class="hero">
-      <p>Waiting → Acknowledged → Receiving → Complete</p>
-      <p style="color:var(--muted);font-size:0.95rem;margin-top:0.5rem;">Arrivals waiting over 5 minutes without acknowledgment are highlighted and can trigger a reminder alert.</p>
-    </div>
-    <div class="cta">
-      <a class="btn btn-primary" href="app.html">Launch App</a>
-    </div>
-  </div>
-  <footer>
-    Yard Bell · Independent yard check-in and HOT alerts<br>
-    Not affiliated with any OEM branding
-  </footer>
+<div id="landingRoot" class="landing-root">
+<div class="landing-top"><div class="landing-top-inner">
+<div class="landing-eyebrow">Dock & receiving operations</div>
+<h1>Yard Bell</h1>
+<p class="lede">Driver check-in for visibility, employee HOT requests so receiving knows what to prioritize, and sign-off when parts are taken before receiving can process them.</p>
+</div></div>
+<div class="landing-wrap">
+<section><h2>Receiving challenges</h2>
+<div class="landing-grid two">
+<div class="landing-card pain"><h3>Arrivals without visibility</h3><p>Trucks are on site while receiving still learns by radio or walk-up — with no single list of who has arrived.</p></div>
+<div class="landing-card pain"><h3>HOT parts compete with normal freight</h3><p>The person who needs the part knows it is urgent; receiving often does not — unless HOT is logged up front.</p></div>
+<div class="landing-card pain"><h3>Material leaves before it is received</h3><p>Parts taken early leave gaps — who took what, how many, against which PO.</p></div>
+<div class="landing-card pain"><h3>Extra apps fail on the floor</h3><p>Staff adopt what fits the phone they already carry.</p></div>
+</div></section>
+<section><h2>What Yard Bell provides</h2>
+<div class="landing-grid three">
+<div class="landing-card win"><h3>Driver check-in</h3><p>Name, carrier, and signature only — so the dock knows who is on site.</p></div>
+<div class="landing-card win"><h3>Employee HOT requests</h3><p>The employee who needs the part enters number, description, and job / work order so receiving can prioritize.</p></div>
+<div class="landing-card win"><h3>Early-take sign-off</h3><p>Name, part, quantity, and purchase order when material is taken before receiving.</p></div>
+</div></section>
+<section><h2>How it runs on the floor</h2>
+<div class="landing-grid" style="gap:.65rem">
+<div class="landing-step"><div class="landing-num">1</div><div><h3>Driver checks in</h3><p>Name, company, signature — arrival visibility.</p></div></div>
+<div class="landing-step"><div class="landing-num">2</div><div><h3>Employee logs HOT parts</h3><p>Part number, description, and job / work order.</p></div></div>
+<div class="landing-step"><div class="landing-num">3</div><div><h3>Sign off early takes</h3><p>Name, part, count, and PO.</p></div></div>
+<div class="landing-step"><div class="landing-num">4</div><div><h3>Work the queue</h3><p>Acknowledge → receive → complete.</p></div></div>
+</div></section>
+<section><h2>Operational impact</h2>
+<table class="landing-table"><thead><tr><th>Area</th><th>Without structure</th><th>With Yard Bell</th></tr></thead>
+<tbody>
+<tr><td>Arrivals</td><td>Radio / hallway</td><td>Signed check-in + queue</td></tr>
+<tr><td>HOT parts</td><td>Verbal priority</td><td>Employee-logged part, job, alert</td></tr>
+<tr><td>Early takes</td><td>Untracked</td><td>Name · part · qty · PO</td></tr>
+<tr><td>Status</td><td>Memory</td><td>Waiting → Complete</td></tr>
+</tbody></table></section>
+<div class="landing-cta">
+<h2>Open the application</h2>
+<p>Use on a dock tablet or phone. Enable alerts once on the receiving device.</p>
+<button type="button" class="landing-btn" id="launchAppBtn">Launch Yard Bell</button>
+</div>
+<div class="landing-footer"><p><strong>Yard Bell</strong> — receiving operations</p>
+<p style="margin-top:.3rem">Check-in · Employee HOT parts · Sign-off accountability</p></div>
+</div></div>
+
+<div id="appRoot" class="app-root">
+<div id="flashMsg"></div>
+<header>
+<div class="brand"><div class="brand-mark">YB</div><div><h1>Yard Bell</h1><p>Receiving & dock operations</p></div></div>
+<nav>
+<button type="button" data-view="checkin" class="active">Check-In</button>
+<button type="button" data-view="hot">Hot Parts</button>
+<button type="button" data-view="signoff">Sign-Off</button>
+<button type="button" data-view="dashboard">Queue</button>
+</nav>
+</header>
+<main>
+<section id="checkin-view" class="view active">
+<div class="card"><h2>Driver Check-In</h2>
+<p class="intro">Drivers check in with name, carrier, and signature. Priority parts are entered by employees under Hot Parts.</p>
+<form id="checkinForm" action="javascript:void(0)">
+<label for="driverName">Driver name</label>
+<input type="text" id="driverName" required placeholder="Full name" autocomplete="name">
+<label for="companyName">Company / carrier</label>
+<input type="text" id="companyName" required placeholder="Company name" autocomplete="organization">
+<label>Signature</label>
+<div class="signature-container"><canvas id="signatureCanvas"></canvas>
+<div class="signature-controls"><button type="button" id="clearSignature" class="btn btn-secondary btn-small">Clear</button></div></div>
+<button type="submit" id="checkinSubmit" class="btn" style="width:100%">Complete check-in</button>
+</form></div></section>
+<section id="confirmation-view" class="view">
+<div class="card confirmation"><h3>Check-in recorded</h3><div id="confirmDetails"></div>
+<button type="button" id="newCheckinBtn" class="btn" style="width:100%">New check-in</button>
+<button type="button" class="btn btn-secondary" style="width:100%" data-view="dashboard">View queue</button>
+</div></section>
+<section id="hot-view" class="view">
+<div class="card"><h2>HOT part request</h2>
+<p class="intro">Employees who need a part enter it here so receiving knows what to expect and prioritize.</p>
+<form id="hotRequestForm" action="javascript:void(0)">
+<label for="partNumber">Part number *</label>
+<input type="text" id="partNumber" required placeholder="e.g. PN-45821-A">
+<label for="partDescription">Description *</label>
+<input type="text" id="partDescription" required placeholder="Part description">
+<label for="jobName">Job / work order *</label>
+<input type="text" id="jobName" required placeholder="e.g. WO-10482">
+<label for="requestedBy">Requested by</label>
+<input type="text" id="requestedBy" placeholder="Employee name">
+<button type="submit" class="btn btn-accent" style="width:100%">Submit HOT request</button>
+</form></div>
+<div class="card"><h2>Open HOT requests</h2><div id="hotList"></div></div>
+</section>
+<section id="signoff-view" class="view">
+<div class="card"><h2>Parts taken — sign-off</h2>
+<p class="intro">When material is taken before receiving can process it. Name, part, quantity, and purchase order are required.</p>
+<form id="signoffForm" action="javascript:void(0)">
+<label for="soName">Name *</label>
+<input type="text" id="soName" required placeholder="Person taking the part">
+<label for="soPart">Part number *</label>
+<input type="text" id="soPart" required placeholder="Part number">
+<div class="row2"><div><label for="soCount">Quantity *</label>
+<input type="number" id="soCount" required min="1" step="1" value="1"></div>
+<div><label for="soPO">Purchase order # *</label>
+<input type="text" id="soPO" required placeholder="PO number"></div></div>
+<label for="soJob">Job / work order (optional)</label>
+<input type="text" id="soJob" placeholder="Job or WO">
+<label for="soNotes">Notes (optional)</label>
+<input type="text" id="soNotes" placeholder="Reason, location, etc.">
+<button type="submit" class="btn btn-accent" style="width:100%">Record sign-off</button>
+</form></div>
+<div class="card"><h2>Recent sign-offs</h2><div id="signoffList"></div></div>
+</section>
+<section id="dashboard-view" class="view">
+<div class="card"><h2>Arrival queue</h2>
+<p class="intro">Arrivals show who is here. Use Hot Parts for priority items. Enable alerts on the receiving device.</p>
+<div class="toolbar">
+<button type="button" id="enableNotifs" class="btn btn-small">Enable alerts</button>
+<button type="button" id="testPush" class="btn btn-secondary btn-small">Test alert</button>
+</div>
+<div id="queueList"></div></div></section>
+</main>
+<button type="button" class="back-landing" id="backLandingBtn">About</button>
+</div>
+
+<script>
+var _mem=Object.create(null);
+function storeGet(k){try{if(typeof localStorage!=='undefined'){var v=localStorage.getItem(k);if(v!=null)return v}}catch(e){}return Object.prototype.hasOwnProperty.call(_mem,k)?_mem[k]:null}
+function storeSet(k,v){var s=String(v);try{if(typeof localStorage!=='undefined')localStorage.setItem(k,s)}catch(e){}_mem[k]=s}
+function loadJSON(key){try{var s=storeGet(key);if(s)return JSON.parse(s)}catch(e){}return[]}
+function saveJSON(key,data){storeSet(key,JSON.stringify(data))}
+function flash(msg){var el=document.getElementById('flashMsg');if(!el)return;el.textContent=msg;el.style.display='block';setTimeout(function(){el.style.display='none'},4000)}
+function escapeHtml(str){var d=document.createElement('div');d.textContent=str==null?'':String(str);return d.innerHTML}
+function vibratePhone(high){try{if(navigator.vibrate)navigator.vibrate(high?[400,120,400,120,600]:[250,100,250])}catch(e){}}
+function playTone(high){try{var Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;var ctx=new Ctx(),now=ctx.currentTime,freqs=high?[880,1174,880]:[740,880];for(var i=0;i<freqs.length;i++){var osc=ctx.createOscillator(),g=ctx.createGain();osc.type='square';osc.frequency.value=freqs[i];g.gain.setValueAtTime(0.0001,now);g.gain.exponentialRampToValueAtTime(0.2,now+0.02+i*0.15);g.gain.exponentialRampToValueAtTime(0.0001,now+0.13+i*0.15);osc.connect(g);g.connect(ctx.destination);osc.start(now+i*0.15);osc.stop(now+0.14+i*0.15)}setTimeout(function(){try{ctx.close()}catch(e){}},1200)}catch(e){}}
+function showNotification(title,body,tag){try{if(!('Notification' in window)||Notification.permission!=='granted')return;new Notification(title||'Yard Bell',{body:body||'',tag:tag||'yardbell',renotify:true,requireInteraction:true})}catch(e){}}
+function buzz(title,body,high){vibratePhone(!!high);playTone(!!high);flash((title?title+' — ':'')+(body||''));showNotification(title||'Yard Bell',body,high?'hot':'alert')}
+var ARRIVALS_KEY='yardbell_arrivals',HOT_KEY='yardbell_hot_requests',SIGNOFF_KEY='yardbell_signoffs';
+var state={arrivals:loadJSON(ARRIVALS_KEY),hotRequests:loadJSON(HOT_KEY),signoffs:loadJSON(SIGNOFF_KEY),hasInk:false};
+function showView(view){document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active')});var t=document.getElementById(view+'-view');if(t)t.classList.add('active');document.querySelectorAll('nav button').forEach(function(b){b.classList.remove('active')});var ab=document.querySelector('nav button[data-view="'+view+'"]');if(ab)ab.classList.add('active');if(view==='dashboard')renderQueue();if(view==='hot')renderHot();if(view==='signoff')renderSignoffs()}
+function setupSignature(){var canvas=document.getElementById('signatureCanvas');if(!canvas)return;var ctx=canvas.getContext('2d'),drawing=false;function resize(){var r=canvas.getBoundingClientRect();canvas.width=Math.max(r.width,280);canvas.height=Math.max(r.height,140);ctx.lineWidth=2.2;ctx.lineCap='round';ctx.strokeStyle='#0f172a';state.hasInk=false}resize();function pos(e){var r=canvas.getBoundingClientRect(),x=e.touches?e.touches[0].clientX:e.clientX,y=e.touches?e.touches[0].clientY:e.clientY;return{x:((x-r.left)/r.width)*canvas.width,y:((y-r.top)/r.height)*canvas.height}}function start(e){drawing=true;var p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);e.preventDefault()}function move(e){if(!drawing)return;var p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();state.hasInk=true;e.preventDefault()}function stop(){drawing=false}canvas.addEventListener('mousedown',start);canvas.addEventListener('mousemove',move);canvas.addEventListener('mouseup',stop);canvas.addEventListener('mouseleave',stop);canvas.addEventListener('touchstart',start,{passive:false});canvas.addEventListener('touchmove',move,{passive:false});canvas.addEventListener('touchend',stop);document.getElementById('clearSignature').addEventListener('click',function(){ctx.clearRect(0,0,canvas.width,canvas.height);state.hasInk=false})}
+function handleCheckIn(e){if(e&&e.preventDefault)e.preventDefault();var name=(document.getElementById('driverName').value||'').trim();var company=(document.getElementById('companyName').value||'').trim();if(!name||!company){flash('Enter driver name and company.');return}if(!state.hasInk){flash('Signature required.');return}var arrival={id:'arr_'+Date.now(),driverName:name,company:company,arrivalTime:Date.now(),status:'Waiting',hot:false};state.arrivals.unshift(arrival);saveJSON(ARRIVALS_KEY,state.arrivals);document.getElementById('driverName').value='';document.getElementById('companyName').value='';var canvas=document.getElementById('signatureCanvas');if(canvas)canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height);state.hasInk=false;buzz('New arrival',name+' · '+company,false);document.getElementById('confirmDetails').innerHTML='<p><strong>Driver:</strong> '+escapeHtml(name)+'</p><p><strong>Carrier:</strong> '+escapeHtml(company)+'</p><p><strong>Time:</strong> '+new Date(arrival.arrivalTime).toLocaleString()+'</p>';showView('confirmation')}
+function handleHot(e){if(e&&e.preventDefault)e.preventDefault();var partNumber=(document.getElementById('partNumber').value||'').trim();var description=(document.getElementById('partDescription').value||'').trim();var job=(document.getElementById('jobName').value||'').trim();var requestedBy=(document.getElementById('requestedBy').value||'').trim()||'Employee';if(!partNumber||!description||!job){flash('Part number, description, and job / work order are required.');return}var req={id:'hot_'+Date.now(),partNumber:partNumber,description:description,job:job,requestedBy:requestedBy,createdAt:Date.now(),status:'Open'};state.hotRequests.unshift(req);saveJSON(HOT_KEY,state.hotRequests);document.getElementById('hotRequestForm').reset();renderHot();buzz('HOT request',partNumber+' · '+job+' · '+requestedBy,true)}
+function fulfillHot(id){state.hotRequests.forEach(function(r){if(r.id===id){r.status='Filled';r.filledAt=Date.now()}});saveJSON(HOT_KEY,state.hotRequests);renderHot()}
+function renderHot(){var el=document.getElementById('hotList');if(!el)return;var open=state.hotRequests.filter(function(r){return r.status==='Open'});var filled=state.hotRequests.filter(function(r){return r.status==='Filled'}).slice(0,6);if(!open.length&&!filled.length){el.innerHTML='<div class="empty-state">No HOT requests.</div>';return}var html='';if(open.length){html+='<div class="section-label">Open</div>';open.forEach(function(r){var age=Math.floor((Date.now()-r.createdAt)/60000);html+='<div class="arrival-card hot"><div class="driver-name"><span class="status-badge status-Hot">HOT</span> '+escapeHtml(r.partNumber)+'</div><div class="company">'+escapeHtml(r.description)+'</div><div class="meta"><strong>Job/WO:</strong> '+escapeHtml(r.job)+'</div><div class="meta">'+escapeHtml(r.requestedBy)+' · '+age+' min ago</div><div class="actions"><button type="button" class="btn btn-small fulfill-btn" data-id="'+r.id+'">Mark filled</button></div></div>'})}if(filled.length){html+='<div class="section-label">Recently filled</div>';filled.forEach(function(f){html+='<div class="arrival-card"><div class="driver-name">'+escapeHtml(f.partNumber)+'</div><div class="meta">Job/WO: '+escapeHtml(f.job)+' · Filled</div></div>'})}el.innerHTML=html;el.querySelectorAll('.fulfill-btn').forEach(function(btn){btn.addEventListener('click',function(){fulfillHot(btn.getAttribute('data-id'))})})}
+function handleSignoff(e){if(e&&e.preventDefault)e.preventDefault();var name=(document.getElementById('soName').value||'').trim();var part=(document.getElementById('soPart').value||'').trim();var count=parseInt(document.getElementById('soCount').value,10);var po=(document.getElementById('soPO').value||'').trim();var job=(document.getElementById('soJob').value||'').trim();var notes=(document.getElementById('soNotes').value||'').trim();if(!name||!part||!po){flash('Name, part number, and purchase order are required.');return}if(!count||count<1){flash('Quantity must be at least 1.');return}var rec={id:'so_'+Date.now(),name:name,part:part,count:count,po:po,job:job||null,notes:notes||null,createdAt:Date.now()};state.signoffs.unshift(rec);saveJSON(SIGNOFF_KEY,state.signoffs);document.getElementById('signoffForm').reset();document.getElementById('soCount').value='1';renderSignoffs();buzz('Part taken',name+' · '+count+' × '+part+' · PO '+po,true)}
+function renderSignoffs(){var el=document.getElementById('signoffList');if(!el)return;if(!state.signoffs.length){el.innerHTML='<div class="empty-state">No sign-offs recorded.</div>';return}var html='';state.signoffs.slice(0,30).forEach(function(r){html+='<div class="arrival-card signoff"><div class="driver-name"><span class="status-badge status-Taken">Taken</span> '+escapeHtml(r.part)+'</div><div class="meta"><strong>Qty:</strong> '+escapeHtml(String(r.count))+' · <strong>PO:</strong> '+escapeHtml(r.po)+'</div><div class="meta"><strong>By:</strong> '+escapeHtml(r.name)+(r.job?' · Job/WO: '+escapeHtml(r.job):'')+'</div>'+(r.notes?'<div class="meta">'+escapeHtml(r.notes)+'</div>':'')+'<div class="meta">'+new Date(r.createdAt).toLocaleString()+'</div></div>'});el.innerHTML=html}
+function updateStatus(id,status){state.arrivals.forEach(function(a){if(a.id===id)a.status=status});saveJSON(ARRIVALS_KEY,state.arrivals);renderQueue()}
+function renderQueue(){var el=document.getElementById('queueList');if(!el)return;var active=state.arrivals.filter(function(a){return a.status!=='Complete'});var done=state.arrivals.filter(function(a){return a.status==='Complete'}).slice(0,5);if(!active.length&&!done.length){el.innerHTML='<div class="empty-state">Queue is empty.</div>';return}var html='';active.forEach(function(a){var wait=Math.floor((Date.now()-a.arrivalTime)/60000);var timeStr=new Date(a.arrivalTime).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});var action='';if(a.status==='Waiting')action='<button type="button" class="btn btn-small action-btn" data-action="Acknowledged">Acknowledge</button>';else if(a.status==='Acknowledged')action='<button type="button" class="btn btn-small action-btn" data-action="Receiving">Start receiving</button>';else if(a.status==='Receiving')action='<button type="button" class="btn btn-small action-btn" data-action="Complete">Complete</button>';html+='<div class="arrival-card" data-id="'+a.id+'"><div class="driver-name">'+escapeHtml(a.driverName)+' <span class="status-badge status-'+a.status+'">'+a.status+'</span></div><div class="company">'+escapeHtml(a.company)+'</div><div class="meta">'+timeStr+' · '+wait+' min</div><div class="actions">'+action+'</div></div>'});if(done.length){html+='<div class="section-label">Completed</div>';done.forEach(function(d){html+='<div class="arrival-card"><div class="driver-name">'+escapeHtml(d.driverName)+'</div><div class="meta">'+escapeHtml(d.company)+' · Complete</div></div>'})}el.innerHTML=html;el.querySelectorAll('.action-btn').forEach(function(btn){btn.addEventListener('click',function(){var card=btn.closest('.arrival-card');if(!card)return;updateStatus(card.getAttribute('data-id'),btn.getAttribute('data-action'))})})}
+async function enableAlerts(){try{if(!('Notification' in window)){flash('Notifications not supported in this browser.');return}var perm=Notification.permission;if(perm!=='granted')perm=await Notification.requestPermission();if(perm==='granted'){buzz('Yard Bell','Alerts enabled on this device.',false);var btn=document.getElementById('enableNotifs');if(btn)btn.textContent='Alerts on'}else flash('Allow notifications in browser settings.')}catch(e){flash('Could not enable alerts.')}}
+function init(){document.querySelectorAll('[data-view]').forEach(function(btn){btn.addEventListener('click',function(){showView(btn.getAttribute('data-view'))})});setupSignature();renderHot();renderSignoffs();renderQueue();document.getElementById('checkinForm').addEventListener('submit',handleCheckIn);document.getElementById('checkinSubmit').addEventListener('click',function(e){e.preventDefault();handleCheckIn(e)});document.getElementById('hotRequestForm').addEventListener('submit',handleHot);document.getElementById('signoffForm').addEventListener('submit',handleSignoff);document.getElementById('newCheckinBtn').addEventListener('click',function(){showView('checkin')});document.getElementById('enableNotifs').addEventListener('click',enableAlerts);document.getElementById('testPush').addEventListener('click',function(){buzz('Yard Bell','Test alert — notifications are working.',true)})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+(function(){function showApp(){document.getElementById('landingRoot').classList.add('is-hidden');document.getElementById('appRoot').classList.add('is-visible');try{history.replaceState(null,'','#app')}catch(e){}}function showLanding(){document.getElementById('landingRoot').classList.remove('is-hidden');document.getElementById('appRoot').classList.remove('is-visible');try{history.replaceState(null,'','#')}catch(e){}}document.getElementById('launchAppBtn').addEventListener('click',showApp);document.getElementById('backLandingBtn').addEventListener('click',showLanding);if(location.hash==='#app')showApp()})();
+</script>
 </body>
 </html>
